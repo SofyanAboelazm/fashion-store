@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIX | Minimalist Luxury Athletic Marketplace</title>
+    <!-- Google Fonts: Hanken Grotesk, IBM Plex Sans, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="top-bar">
+        <span>EXPRESS GLOBAL SHIPPING ON ORDERS OVER $200 • USE CODE <strong>KINETIX20</strong> FOR 20% OFF</span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">KINETIX<span>.</span></a>
+            
+            <nav class="nav-links">
+                <a href="#products" class="nav-link active" data-cat="all">NEW ARRIVALS</a>
+                <a href="#products" class="nav-link" data-cat="footwear">FOOTWEAR</a>
+                <a href="#products" class="nav-link" data-cat="outerwear">OUTERWEAR</a>
+                <a href="#products" class="nav-link" data-cat="hoodies">STREETWEAR</a>
+                <a href="#products" class="nav-link" data-cat="pants">BOTTOMS</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-bar-inline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    <input type="text" id="searchInput" placeholder="SEARCH CATALOGUE...">
+                </div>
+                
+                <button class="icon-btn" id="openOrdersBtn" title="Orders History">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="badge" id="ordersBadge">0</span>
+                </button>
+
+                <button class="icon-btn cart-btn" id="openCartBtn" title="Shopping Bag">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1600&q=80" alt="KINETIX Minimalist Hero">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <span class="hero-subtitle">SPRING / SUMMER 2026 EDITORIAL</span>
+            <h1 class="hero-title">ENGINEERED DISCIPLINE.</h1>
+            <p class="hero-desc">High-performance athletic apparel & architectural footwear engineered with ultra-breathable carbon weave matrices.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">SHOP CATALOGUE</a>
+                <a href="#trending" class="btn btn-secondary">LOOKBOOK 2026</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Editorial Categories -->
+    <section class="categories-bar" id="trending">
+        <div class="container cat-grid">
+            <div class="cat-card" onclick="filterByCategory('footwear')">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Footwear">
+                <div class="cat-label">01 / FOOTWEAR ARCHITECTURE</div>
+            </div>
+            <div class="cat-card" onclick="filterByCategory('outerwear')">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" alt="Outerwear">
+                <div class="cat-label">02 / TECHNICAL OUTERWEAR</div>
+            </div>
+            <div class="cat-card" onclick="filterByCategory('hoodies')">
+                <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80" alt="Streetwear">
+                <div class="cat-label">03 / HEAVYWEIGHT COTTONS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Products Section -->
+    <section class="products-section container" id="products">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">GALLERY SELECTIONS</span>
+                <h2 class="section-title">RELEASE CATALOGUE</h2>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-pills" id="filterPills">
+                <button class="pill active" data-filter="all">ALL ITEMS</button>
+                <button class="pill" data-filter="footwear">FOOTWEAR</button>
+                <button class="pill" data-filter="outerwear">OUTERWEAR</button>
+                <button class="pill" data-filter="hoodies">HOODIES</button>
+                <button class="pill" data-filter="pants">BOTTOMS</button>
+            </div>
+        </div>
+
+        <div class="products-toolbar">
+            <span class="results-count" id="resultsCount">Showing 8 Items</span>
+            <div class="sort-wrapper">
+                <label>SORT BY:</label>
+                <select id="sortSelect">
+                    <option value="featured">Featured Releases</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Rating</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Dynamic Injection -->
+        </div>
+    </section>
+
+    <!-- Shopping Bag Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-overlay" id="closeCartOverlay"></div>
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>SHOPPING BAG (<span id="cartDrawerCount">0</span>)</h3>
+                <button class="close-btn" id="closeCartBtn">&times;</button>
+            </div>
+            <div class="cart-body" id="cartItemsContainer"></div>
+            <div class="cart-footer">
+                <div class="promo-box">
+                    <input type="text" id="couponInput" placeholder="PROMO CODE (KINETIX20)">
+                    <button id="applyCouponBtn">APPLY</button>
+                </div>
+                <div class="summary-row">
+                    <span>SUBTOTAL</span>
+                    <span id="subtotalPrice">$0.00</span>
+                </div>
+                <div class="summary-row" id="discountRow" style="display:none;">
+                    <span>DISCOUNT</span>
+                    <span class="discount-text" id="discountAmount">-$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>EXPRESS SHIPPING</span>
+                    <span class="free-text">FREE</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>TOTAL</span>
+                    <span id="totalPrice">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="proceedCheckoutBtn">PROCEED TO CHECKOUT →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-overlay" id="closeModalOverlay"></div>
+        <div class="modal-card">
+            <button class="close-btn modal-close" id="closeModalBtn">&times;</button>
+            <div class="modal-grid" id="modalProductContent"></div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-overlay" id="closeCheckoutOverlay"></div>
+        <div class="modal-card checkout-card">
+            <button class="close-btn modal-close" id="closeCheckoutBtn">&times;</button>
+            <h2 class="modal-heading">SHIPPING DISPATCH</h2>
+            <p class="modal-subheading">Complete your express order dispatch details</p>
+            
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-group">
+                    <label>FULL NAME *</label>
+                    <input type="text" id="custName" placeholder="John Doe" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>EMAIL ADDRESS *</label>
+                        <input type="email" id="custEmail" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>PHONE NUMBER *</label>
+                        <input type="tel" id="custPhone" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>SHIPPING ADDRESS *</label>
+                    <input type="text" id="custAddress" placeholder="Street Address, Suite, City, Zip" required>
+                </div>
+
+                <div class="form-group">
+                    <label>PAYMENT METHOD *</label>
+                    <div class="payment-options">
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="card" checked>
+                            <span>Credit Card / Visa / MasterCard</span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="applepay">
+                            <span>Apple Pay / Google Pay</span>
+                        </label>
+                        <label class="pay-option">
+                            <input type="radio" name="payment" value="cod">
+                            <span>Cash On Delivery</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="order-final-summary">
+                    <p>TOTAL DISPATCH AMOUNT: <strong id="checkoutTotal">$0.00</strong></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">CONFIRM ORDER DISPATCH →</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-card success-card">
+            <div class="success-icon">✓</div>
+            <h2>ORDER CONFIRMED</h2>
+            <p>Thank you for shopping with <strong>KINETIX</strong>. Your items are being hand-packed for express delivery.</p>
+            <div class="order-info-box">
+                <p>ORDER REF: <strong id="successOrderId">#KNX-98214</strong></p>
+                <p>ESTIMATED DELIVERY: <strong>2-4 BUSINESS DAYS</strong></p>
+            </div>
+            <button class="btn btn-primary" id="finishOrderBtn">RETURN TO CATALOGUE</button>
+        </div>
+    </div>
+
+    <!-- Orders History Modal -->
+    <div class="modal" id="ordersModal">
+        <div class="modal-overlay" id="closeOrdersOverlay"></div>
+        <div class="modal-card orders-card">
+            <button class="close-btn modal-close" id="closeOrdersBtn">&times;</button>
+            <h2>ORDER HISTORY REGISTER</h2>
+            <div id="ordersListContainer" class="orders-list"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo text-white">KINETIX<span>.</span></a>
+                <p class="footer-desc">Minimalist luxury marketplace engineered for architectural precision and high-performance athletic aesthetics.</p>
+            </div>
+            <div class="footer-col">
+                <h4>CATALOGUE</h4>
+                <ul>
+                    <li><a href="#products">Footwear Architecture</a></li>
+                    <li><a href="#products">Technical Outerwear</a></li>
+                    <li><a href="#products">Heavyweight Cotton</a></li>
+                    <li><a href="#products">Tactical Bottoms</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CLIENT SERVICES</h4>
+                <ul>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#" id="footerCartLink">Shopping Bag</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>JOIN THE GAZETTE</h4>
+                <p>Subscribe for unreleased allocations and private member drops.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="ENTER YOUR EMAIL">
+                    <button class="btn btn-accent">JOIN</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 KINETIX Marketplace Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
